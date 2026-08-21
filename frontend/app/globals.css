@@ -176,3 +176,189 @@ body { background: #0c0a0a; color: white; font-family: 'Segoe UI', sans-serif; o
   .cta-section { margin: 2rem 1.2rem !important; padding: 2rem 1.2rem !important; }
   .footer-inner { flex-direction: column !important; text-align: center !important; }
 }
+
+/* ── MOBILE RESPONSIVE FIXES ───────────────────── */
+
+/* Base */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+/* Prevent horizontal scroll on mobile */
+body { overflow-x: hidden; max-width: 100vw; }
+
+/* Header on mobile */
+@media (max-width: 768px) {
+  header { padding: 0.75rem 1rem !important; }
+  .lang-switcher { display: none !important; }
+  .hamburger { display: flex !important; }
+}
+
+/* Hero on mobile */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 6rem 1.25rem 3rem !important;
+    min-height: 95vh !important;
+    background-attachment: scroll !important;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 9vw, 3rem) !important;
+    letter-spacing: -1px !important;
+  }
+  .hero-btns {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    width: 100% !important;
+  }
+  .hero-btns a {
+    width: 100% !important;
+    max-width: 320px !important;
+    text-align: center !important;
+  }
+  .stats-row {
+    gap: 2rem !important;
+    padding-top: 2rem !important;
+    margin-top: 3rem !important;
+  }
+}
+
+/* Section padding on mobile */
+@media (max-width: 768px) {
+  .section-pad { padding: 3rem 1.25rem !important; }
+  section { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+}
+
+/* Features grid on mobile — single column */
+@media (max-width: 600px) {
+  .features-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Feature card on mobile */
+@media (max-width: 768px) {
+  .feature-card { padding: 1rem !important; }
+}
+
+/* CTA section on mobile — stack columns */
+@media (max-width: 768px) {
+  .cta-section { padding: 0 1.25rem !important; }
+  .cta-section > div > div:last-child > div {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+}
+
+/* Footer on mobile */
+@media (max-width: 768px) {
+  .footer-inner {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 1rem !important;
+  }
+  .footer-inner div:nth-child(2) {
+    gap: 1rem !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+}
+
+/* ── GALLERY FIX — scrollable on mobile ─────────── */
+.gc-stage {
+  touch-action: pan-y !important;
+}
+
+@media (max-width: 600px) {
+  .gc-stage { height: 300px !important; perspective: 800px !important; }
+  .gc-card  { width: 220px !important; height: 280px !important; }
+  .gc-right { transform: translateX(160px) scale(0.82) rotateY(-17deg) !important; }
+  .gc-left  { transform: translateX(-160px) scale(0.82) rotateY(17deg) !important; }
+  .fl-r .gc-active { transform: translateX(-160px) scale(0.82) rotateY(17deg) !important; }
+  .fl-r .gc-right  { transform: translateX(0) scale(1) rotateY(0deg) !important; }
+  .fl-l .gc-active { transform: translateX(160px) scale(0.82) rotateY(-17deg) !important; }
+  .fl-l .gc-left   { transform: translateX(0) scale(1) rotateY(0deg) !important; }
+}
+
+/* ── MAP FIX — proper display on desktop + mobile ── */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  background: #e8e4df !important;
+  z-index: 1 !important;
+}
+
+/* Map page full height fix */
+@media (max-width: 768px) {
+  /* Map top bar text */
+  #map-topbar { padding: 0.6rem 1rem !important; flex-wrap: wrap !important; gap: 0.5rem !important; }
+  #map-topbar .map-title { font-size: 0.85rem !important; }
+  /* Layer panel on mobile — start collapsed */
+  #layer-panel { top: 60px !important; left: 8px !important; width: 42px !important; }
+  /* Bottom stats bar on mobile */
+  #map-stats { bottom: 8px !important; gap: 0.35rem !important; }
+  #map-stats > div { padding: 0.35rem 0.75rem !important; }
+}
+
+/* Fix map section background-attachment on iOS */
+@media (max-width: 768px) {
+  section, .hero-section {
+    background-attachment: scroll !important;
+  }
+}
+
+/* ── DASHBOARD mobile fix ───────────────────────── */
+@media (max-width: 768px) {
+  /* Tabs */
+  .dashboard-tabs { gap: 0.25rem !important; padding: 3px !important; }
+  .dashboard-tabs button { font-size: 0.7rem !important; padding: 0.55rem 0.5rem !important; }
+  /* Stats grid */
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 0.6rem !important; }
+  /* Chart cards */
+  .chart-grid { grid-template-columns: 1fr !important; }
+  /* Year history */
+  .year-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+/* ── ADMIN mobile fix ───────────────────────────── */
+@media (max-width: 768px) {
+  /* Table — hide some columns */
+  .admin-table-header { grid-template-columns: 60px 1fr 100px !important; }
+  .admin-table-row    { grid-template-columns: 60px 1fr 100px !important; }
+  /* Hide district, type, status columns on very small screens — show only id, desc, actions */
+  .col-district, .col-type, .col-status { display: none !important; }
+  /* Detail panel becomes full width bottom sheet */
+  .detail-panel { position: fixed !important; bottom: 0 !important; left: 0 !important; right: 0 !important; top: auto !important; height: 75vh !important; border-radius: 20px 20px 0 0 !important; border-left: none !important; border-top: 1px solid rgba(220,38,38,0.2) !important; }
+}
+
+/* ── AWARENESS + CONTACT mobile ─────────────────── */
+@media (max-width: 768px) {
+  /* Treatment do/don't side by side → stacked */
+  .treatment-grid { grid-template-columns: 1fr !important; }
+  /* MOH offices grid */
+  .offices-grid { grid-template-columns: 1fr !important; }
+  /* Contact form 2-col → 1-col */
+  .contact-form-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ── REPORT page mobile ──────────────────────────── */
+@media (max-width: 600px) {
+  /* Report type grid 2-col → 1-col */
+  .report-type-grid { grid-template-columns: 1fr !important; }
+  /* Optional contact 2-col → 1-col */
+  .contact-opt-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ── General typography on small screens ─────────── */
+@media (max-width: 480px) {
+  h1 { font-size: clamp(1.8rem, 8vw, 2.5rem) !important; }
+  h2 { font-size: clamp(1.4rem, 6vw, 1.8rem) !important; }
+  p  { font-size: 0.9rem !important; }
+}
+
+/* ── Button sizing on mobile ─────────────────────── */
+@media (max-width: 480px) {
+  .hero-btn-primary, .hero-btn-secondary {
+    padding: 0.75rem 1.5rem !important;
+    font-size: 0.88rem !important;
+  }
+}
